@@ -1,0 +1,51 @@
+[
+  {
+    "id": "bench_001",
+    "query": "本文提出的方法使用了哪些关键技术？请列出主要的算法和框架。",
+    "expected_task_type": "qa",
+    "keywords": ["方法", "技术", "算法", "框架"],
+    "min_citation_count": 1
+  },
+  {
+    "id": "bench_002",
+    "query": "请概括这篇论文的核心贡献和创新点。",
+    "expected_task_type": "qa",
+    "keywords": ["贡献", "创新", "提出", "改进"],
+    "min_citation_count": 1
+  },
+  {
+    "id": "bench_003",
+    "query": "请对 Attention Is All You Need 这篇论文进行精读摘要。",
+    "expected_task_type": "summarize",
+    "keywords": ["研究问题", "方法框架", "实验设置", "主要结果", "创新点"],
+    "min_citation_count": 0
+  },
+  {
+    "id": "bench_004",
+    "query": "论文中的实验结果是什么？与哪些基准方法进行了对比？",
+    "expected_task_type": "qa",
+    "keywords": ["实验", "结果", "对比", "基准"],
+    "min_citation_count": 1
+  },
+  {
+    "id": "bench_005",
+    "query": "请对比 Knowledge Graph 和 Multi-Agent System 两篇论文的方法和实验。",
+    "expected_task_type": "compare",
+    "keywords": ["对比", "方法", "实验"],
+    "min_citation_count": 0
+  },
+  {
+    "id": "bench_006",
+    "query": "我想研究多智能体协作方向，偏好应用场景类论文，输出风格为中文结构化。",
+    "expected_task_type": "memory_update",
+    "keywords": ["多智能体", "应用场景", "中文"],
+    "min_citation_count": 0
+  },
+  {
+    "id": "bench_007",
+    "query": "这篇论文的局限性有哪些？未来可以从哪些方向改进？",
+    "expected_task_type": "qa",
+    "keywords": ["局限", "不足", "改进", "未来"],
+    "min_citation_count": 1
+  }
+]
