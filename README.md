@@ -24,19 +24,14 @@ ResearchFlow Agent 是一个基于 Agentic RAG 技术的文献调研与精读智
 | **后端 API** | FastAPI |
 | **文档解析** | pypdf / pymupdf |
 | **记忆存储** | JSON 文件 |
-| **测试** | pytest |
-| **容器** | Docker |
 
 ## 目录结构
 
 ```
 cs599-project/
 ├── docs/                          # 项目文档
-│   ├── product_spec.md            # 产品规格文档
-│   ├── architecture_spec.md       # 架构规格文档
-│   ├── api_spec.md                # API 规格文档
-│   ├── test_report.md             # 测试报告
-│   └── demo_screenshots/          # Demo 截图（可选）
+│   ├── architecture.md            # 架构规格文档
+│   └── CS599_大作业报告.pdf        # 最终报告
 ├── src/                           # 项目源代码
 │   ├── app.py                     # Streamlit 前端入口
 │   ├── config.py                  # 全局配置（环境变量）
@@ -60,19 +55,10 @@ cs599-project/
 │   └── eval/                      # 评估模块
 │       ├── benchmark.json         # Benchmark 测试用例
 │       └── evaluator.py           # 评估器
-├── tests/                         # 测试文件
-│   ├── test_upload.py             # 上传与切分测试
-│   ├── test_retrieval.py          # 检索与向量存储测试
-│   └── test_agent.py              # Agent 节点测试
-├── data/                          # 数据目录
-│   ├── uploads/                   # 上传文件
-│   ├── chroma_db/                 # Chroma 持久化
-│   └── memory/                    # 用户记忆
 ├── README.md                      # 本文件
 ├── requirements.txt               # Python 依赖
 ├── .env.example                   # 环境变量模板
 ├── .gitignore                     # Git 忽略规则
-├── Dockerfile                     # Docker 构建文件
 └── LICENSE                        # MIT 开源协议
 ```
 
@@ -147,13 +133,6 @@ uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
 
 访问 [http://localhost:8000/docs](http://localhost:8000/docs) 查看 Swagger 文档
 
-### 方式三：Docker
-
-```bash
-docker build -t researchflow-agent .
-docker run -p 8501:8501 -p 8000:8000 --env-file .env researchflow-agent
-```
-
 ## Demo 使用流程
 
 ### Step 1：配置
@@ -200,21 +179,6 @@ streamlit run src/app.py
 1. 进入 **「📊 评估与状态」** Tab
 2. 点击「运行 Benchmark」
 3. 查看四项评估指标
-
-## 测试命令
-
-```bash
-# 运行全部测试
-pytest tests/ -v
-
-# 运行特定测试文件
-pytest tests/test_upload.py -v
-pytest tests/test_retrieval.py -v
-pytest tests/test_agent.py -v
-
-# 运行带覆盖率
-pytest tests/ -v --tb=short
-```
 
 ## 项目状态
 
